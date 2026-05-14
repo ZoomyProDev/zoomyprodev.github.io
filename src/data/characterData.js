@@ -1,6 +1,5 @@
 // src/data/characterData.js
 // Central data store for all character information.
-// Add new characters or edit existing ones here.
 
 export const characters = [
   {
@@ -13,7 +12,7 @@ export const characters = [
     symbol: '🔫',
     tagline: '"I want to live — just once — to the full."',
     actor: 'General Gabler\'s Daughter',
-    portrait: '⬡', // placeholder — swap for an <img> src
+    portrait: '⬡', // placeholder 
     motivations: [
       'Freedom from societal constraints placed on women',
       'Desire for power she can only exercise vicariously',
@@ -30,7 +29,7 @@ export const characters = [
       { text: 'I have such a desire to live! I want to live — just once — to the full.', context: 'Hedda confessing her suffocation to Judge Brack.' },
       { text: 'Oh, if you could only understand how poor I am. And fate has made you so rich!', context: 'To Thea, revealing her envy of Thea\'s passionate relationship with Lovborg.' },
     ],
-    relationships: ['tesman', 'brack', 'lovborg'],
+    relationships: ['tesman', 'brack', 'lovborg', 'thea'],
   },
   {
     id: 'tesman',
@@ -59,7 +58,7 @@ export const characters = [
       { text: 'But this is magnificent! I never expected this of you, Hedda.', context: 'On Hedda\'s pregnancy — the one thing that briefly makes him see her.' },
       { text: 'The manuscript? Has he written it out again?', context: 'His first instinct on hearing of Lovborg — professional rivalry over human concern.' },
     ],
-    relationships: ['hedda'],
+    relationships: ['hedda', 'thea'],
   },
   {
     id: 'brack',
@@ -117,12 +116,41 @@ export const characters = [
       { text: 'I want you to know that there are no vine leaves in my hair.', context: 'His bitter self-awareness — the romantic myth Hedda built has collapsed.' },
       { text: 'The manuscript is my child. Mine and Thea\'s child.', context: 'The moment that makes Hedda\'s burning of it an act of murder.' },
     ],
-    relationships: ['hedda'],
+    relationships: ['hedda', 'thea'],
+  },
+  {
+    id: 'thea',
+    name: 'Thea Elvsted',
+    title: 'The Foil',
+    colorClass: 'char-thea',
+    accentColor: '#1a3a2a',
+    accentLight: '#2d6e4e',
+    symbol: '📄',
+    tagline: '"I have such courage — when it is for someone I love."',
+    actor: 'The Woman Who Escaped',
+    portrait: '⬡',
+    motivations: [
+      'Genuine love for Eilert Lovborg — and fear of losing him to his demons',
+      'Escape from a cold, loveless marriage to Sheriff Elvsted',
+      'Belief in Lovborg\'s genius — she rebuilt him from nothing',
+      'A quiet, fierce will that Hedda mistakes for weakness',
+    ],
+    hiddenDesires: [
+      { label: 'Courage', desc: 'Thea did what Hedda never could: she broke with convention, left her husband, and followed her heart openly — without a pistol for protection.' },
+      { label: 'The Manuscript', desc: 'Thea carries Lovborg\'s notes in her head. She is the manuscript\'s true co-author — and its only resurrection. Her patient labor with Tesman at the end is the play\'s quiet counter-ending.' },
+      { label: 'Threat to Hedda', desc: 'Thea\'s bond with Lovborg — creative, intimate, equal — is precisely what Hedda craved and was denied. Hedda\'s cruelty toward Thea is the cruelty of envy.' },
+    ],
+    keyQuotes: [
+      { text: 'I have such courage — when it is for someone I love.', context: 'Thea explaining why she abandoned her respectable life — the direct inverse of Hedda\'s paralysis.' },
+      { text: 'He and I — we two were comrades. It was a true comradeship.', context: 'Describing her relationship with Lovborg — the word "comrades" cuts Hedda, who used the same word for her own lost bond with him.' },
+      { text: 'His notes — I have them here in my bag.', context: 'The moment that makes the manuscript\'s resurrection possible — Thea\'s foresight against Hedda\'s destruction.' },
+    ],
+    relationships: ['lovborg', 'hedda', 'tesman'],
   },
 ];
 
 // ── Timeline Data ────────────────────────────────────────────────────────────
-// Each event maps to an Act. Add new acts by extending this array.
+// Each event maps to an Act. 
 
 export const timelineEvents = [
   {
@@ -208,13 +236,10 @@ export const timelineEvents = [
 ];
 
 // ── Navigation Sections ──────────────────────────────────────────────────────
-// Add new sections (Acts, Quizzes, etc.) here — NavBar and PistolNav read from this.
 
 export const navSections = [
   { id: 'hero',       label: 'Prelude',    icon: 'BookOpen' },
   { id: 'characters', label: 'Characters', icon: 'Users' },
   { id: 'pistols',    label: 'The Pistols', icon: 'Target' },
   { id: 'timeline',  label: 'Timeline',   icon: 'Clock' },
-  // { id: 'act1',   label: 'Act I',      icon: 'FileText' },   // ← future
-  // { id: 'quiz',   label: 'Quiz',       icon: 'HelpCircle' }, // ← future
 ];

@@ -11,7 +11,7 @@ export default function Footer() {
           <span>◆</span><span>An Educational Experience</span><span>◆</span>
         </div>
         <p className="font-mono text-xs text-ivory/15 mt-4">
-          Built with React · Framer Motion · Tailwind CSS
+          OSKAR SAMBANDAM · COLE SAMBURG · AUSTIN HOLLOMAN
         </p>
       </div>
     </footer>

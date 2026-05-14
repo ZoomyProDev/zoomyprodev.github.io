@@ -1,7 +1,4 @@
 // src/components/Timeline.jsx
-// Scroll-animated timeline of Hedda Gabler's events.
-// Each event has an intensity score (1–8) that drives visual weight.
-// Add new acts by extending timelineEvents in characterData.js.
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -91,12 +88,12 @@ function EventCard({ event, index }) {
       {/* Central node */}
       <div className="flex flex-col items-center shrink-0" style={{ width: 40 }}>
         <motion.div
-          style={{ opacity }}
           className="w-4 h-4 rounded-full relative z-10"
           style={{
             background: `radial-gradient(circle at 35% 35%, ${eventColor}cc, ${eventColor}44)`,
             border: `2px solid ${eventColor}`,
             boxShadow: `0 0 12px ${eventColor}66`,
+            opacity: 1,
           }}
         />
       </div>

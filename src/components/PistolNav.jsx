@@ -1,10 +1,7 @@
 // src/components/PistolNav.jsx
-// The General's Pistols — a symbolic, scroll-driven progress tracker
-// and navigation trigger. Two SVG pistols that "charge" as you read.
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useScrollProgress } from '../hooks/useScrollProgress.js';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { navSections } from '../data/characterData.js';
 
 // ── SVG Pistol Illustration ──────────────────────────────────────────────────
@@ -20,54 +17,45 @@ function PistolSVG({ filled = false, mirrored = false, glowing = false }) {
         transition: 'filter 0.5s ease',
       }}
     >
-      {/* Barrel */}
       <rect x="10" y="18" width="65" height="8" rx="2"
         fill={filled ? '#8b1a1a' : '#2d2820'}
         stroke={filled ? '#b52525' : '#5c4a28'}
         strokeWidth="1"
       />
-      {/* Muzzle */}
       <rect x="4" y="17" width="9" height="10" rx="1.5"
         fill={filled ? '#6b0f0f' : '#1e1a14'}
         stroke={filled ? '#8b1a1a' : '#3d3628'}
         strokeWidth="1"
       />
-      {/* Hammer back */}
       <rect x="75" y="13" width="5" height="8" rx="1"
         fill={filled ? '#5c0f0f' : '#1e1a14'}
         stroke={filled ? '#8b1a1a' : '#3d3628'}
         strokeWidth="1"
       />
-      {/* Trigger guard */}
       <path d="M70 26 Q80 35 90 26" fill="none"
         stroke={filled ? '#8b1a1a' : '#3d3628'}
         strokeWidth="1.5"
       />
-      {/* Trigger */}
       <line x1="80" y1="26" x2="80" y2="33"
         stroke={filled ? '#b52525' : '#5c4a28'}
         strokeWidth="1.5"
       />
-      {/* Grip */}
       <path d="M70 26 L72 46 Q78 50 84 46 L88 26 Z"
         fill={filled ? '#5c0f0f' : '#12100d'}
         stroke={filled ? '#8b1a1a' : '#2d2820'}
         strokeWidth="1"
       />
-      {/* Grip wood lines */}
       {[30, 33, 36, 39, 42].map(y => (
         <line key={y} x1="72" y1={y} x2="87" y2={y}
           stroke={filled ? '#8b1a1a22' : '#3d362822'}
           strokeWidth="0.5"
         />
       ))}
-      {/* Ornamental engraving on barrel */}
       <path d="M20 20 Q30 18 40 20 Q50 22 60 20"
         fill="none"
         stroke={filled ? '#c9a84c44' : '#c9a84c22'}
         strokeWidth="0.5"
       />
-      {/* Sight */}
       <rect x="12" y="16" width="3" height="3" rx="0.5"
         fill={filled ? '#c9a84c' : '#5c4a28'}
       />
@@ -75,7 +63,7 @@ function PistolSVG({ filled = false, mirrored = false, glowing = false }) {
   );
 }
 
-// ── Progress Bar ─────────────────────────────────────────────────────────────
+// ── Progress Chambers ────────────────────────────────────────────────────────
 
 function ProgressChambers({ progress }) {
   const chambers = 6;
@@ -86,12 +74,11 @@ function ProgressChambers({ progress }) {
       {Array.from({ length: chambers }).map((_, i) => (
         <motion.div
           key={i}
-          initial={{ scale: 0.5, opacity: 0 }}
           animate={{
             scale: i < filled ? 1 : 0.7,
             opacity: i < filled ? 1 : 0.3,
           }}
-          transition={{ delay: i * 0.05, duration: 0.3 }}
+          transition={{ duration: 0.3 }}
           className="rounded-full"
           style={{
             width: 8,
@@ -114,21 +101,28 @@ function ProgressChambers({ progress }) {
 // ── Main Component ───────────────────────────────────────────────────────────
 
 export default function PistolNav() {
-  const { progress } = useScrollProgress();
+  const sectionRef = useRef(null);
   const [tooltip, setTooltip] = useState(null);
   const [fired, setFired] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'center center'],
+  });
+
+  const [progress, setProgress] = useState(0);
+  scrollYProgress.on('change', (v) => setProgress(Math.min(1, Math.max(0, v))));
+
   const isCharged = progress >= 0.95;
 
   const handleFire = () => {
     if (!isCharged) return;
     setFired(true);
     setTimeout(() => setFired(false), 1200);
-    // Scroll back to top as a dramatic "reset"
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <section id="pistols" className="py-24 px-6">
+    <section id="pistols" ref={sectionRef} className="py-24 px-6">
       <div className="max-w-4xl mx-auto">
         {/* Section header */}
         <div className="text-center mb-16">
@@ -143,13 +137,11 @@ export default function PistolNav() {
 
         {/* Main pistol display */}
         <div className="card-noir p-10 relative overflow-hidden">
-          {/* Velvet texture suggestion */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(139,26,26,0.06) 0%, transparent 70%)' }}
           />
 
-          {/* Case label */}
           <div className="text-center mb-8">
             <div className="ornament">General Gabler · Service Pistols · Pair</div>
           </div>
@@ -162,16 +154,15 @@ export default function PistolNav() {
               animate={fired ? { x: [-2, 4, -4, 2, 0], rotate: [-3, 3, -2, 1, 0] } : {}}
               transition={{ duration: 0.4 }}
             >
-              <PistolSVG filled={progress >= 0.25} mirrored={false} glowing={isCharged} />
+              <PistolSVG filled={progress >= 0.4} mirrored={false} glowing={isCharged} />
             </motion.div>
 
             {/* Center chamber display */}
             <div className="flex flex-col items-center gap-4">
-              <div className="ornament text-[10px]">Reading Progress</div>
+              <div className="ornament text-[10px]">Scroll to Load</div>
               <ProgressChambers progress={progress} />
 
-              {/* Fire button — only active when fully read */}
-              <AnimatePresence>
+              <AnimatePresence mode="wait">
                 {isCharged ? (
                   <motion.button
                     key="fire"
@@ -197,7 +188,7 @@ export default function PistolNav() {
                     animate={{ opacity: 1 }}
                     className="mt-2 font-mono text-[10px] text-ivory/20 tracking-widest text-center"
                   >
-                    Read to charge the pistol
+                    Scroll into view to load
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -210,11 +201,11 @@ export default function PistolNav() {
               animate={fired ? { x: [2, -4, 4, -2, 0], rotate: [3, -3, 2, -1, 0] } : {}}
               transition={{ duration: 0.4 }}
             >
-              <PistolSVG filled={progress >= 0.5} mirrored={true} glowing={isCharged} />
+              <PistolSVG filled={progress >= 0.7} mirrored={true} glowing={isCharged} />
             </motion.div>
           </div>
 
-          {/* Shot flash effect */}
+          {/* Shot flash */}
           <AnimatePresence>
             {fired && (
               <motion.div
@@ -228,7 +219,7 @@ export default function PistolNav() {
             )}
           </AnimatePresence>
 
-          {/* Navigation uses */}
+          {/* Navigation */}
           <div className="border-t border-gold/10 pt-6 mt-4">
             <div className="ornament text-center mb-4">Navigate the Play</div>
             <div className="flex flex-wrap justify-center gap-3">
@@ -267,3 +258,5 @@ export default function PistolNav() {
     </section>
   );
 }
+
+

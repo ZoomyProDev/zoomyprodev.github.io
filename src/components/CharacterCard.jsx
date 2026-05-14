@@ -1,6 +1,4 @@
 // src/components/CharacterCard.jsx
-// Interactive character cards with flip-reveal for motivations, desires, and quotes.
-// Designed to be fully modular — add new characters in characterData.js only.
 
 import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -13,7 +11,7 @@ function TabButton({ label, active, onClick, color }) {
   return (
     <button
       onClick={onClick}
-      className={`font-mono text-xs tracking-widest uppercase px-3 py-1.5 transition-all duration-200 border-b-2
+      className={`font-mono text-[9px] sm:text-[10px] md:text-xs tracking-widest uppercase px-1 py-1 transition-all duration-200 border-b-2 whitespace-nowrap
         ${active ? 'border-current' : 'border-transparent opacity-40 hover:opacity-70'}`}
       style={{ color: active ? color : undefined }}
     >
@@ -32,12 +30,10 @@ function CharacterDetail({ char }) {
       exit={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.3 }}
       className="mt-4"
-      // Prevent clicks inside the detail panel from bubbling up to the
-      // card's onClick, which would toggle the card closed and reset tab state.
       onClick={(e) => e.stopPropagation()}
     >
       {/* Tab nav */}
-      <div className="flex gap-1 mb-4 border-b border-white/10 pb-0">
+      <div className="flex justify-between items-center w-full border-b border-white/10 pb-0 mb-6">
         {[
           { key: 'motivations', label: 'Drives' },
           { key: 'hiddenDesires', label: 'Shadows' },
@@ -133,7 +129,7 @@ export default function CharacterMap() {
       </motion.div>
 
       {/* Cards grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {characters.map((char, i) => {
           const isSelected = selected === char.id;
           return (

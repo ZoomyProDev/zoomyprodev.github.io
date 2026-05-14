@@ -1,9 +1,5 @@
 // src/App.jsx
-// Root application component. Orchestrates all page sections.
-// To add a new section (e.g., Act I, Quiz): 
-//   1. Create the component in /src/components/
-//   2. Add its nav entry to /src/data/characterData.js navSections
-//   3. Import and place it below
+
 
 import NavBar from './components/NavBar.jsx';
 import HeroSection from './components/HeroSection.jsx';
@@ -41,10 +37,7 @@ export default function App() {
       {/* 4. Timeline of Domestic Boredom */}
       <Timeline />
 
-      {/* ── Add new sections here ─────────────────────────
-          e.g.: <ActOne />
-                <QuizSection />
-      ─────────────────────────────────────────────────── */}
+      {/* ── possible new sections ── */}
 
       <Footer />
     </div>
